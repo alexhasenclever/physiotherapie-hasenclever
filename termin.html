@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Termin online buchen</title>
+<style>
+@font-face{font-family:Figtree;src:url(schrift/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+html,#pss{font-size:16px}
+html{background:#fff;color-scheme:light}
+body{margin:0;background:#fff;color:#22302f;font-family:Figtree,system-ui,sans-serif}
+#pss{min-width:400px;--bs-primary:#17616a!important;--pss-font-family:Figtree,system-ui,sans-serif;--pss-infos-underline-color:#17616a}
+#pss:empty::before{content:"Kalender wird geladen …";display:block;padding:80px 20px;text-align:center;font-size:19px}
+#pss .btn-primary{--bs-btn-bg:#17616a!important;--bs-btn-border-color:#17616a!important;--bs-btn-hover-bg:#0f474e!important;--bs-btn-hover-border-color:#0f474e!important;--bs-btn-active-bg:#0f474e!important;--bs-btn-active-border-color:#0f474e!important;--bs-btn-disabled-bg:#17616a!important;--bs-btn-disabled-border-color:#17616a!important}
+#test{background:#b3151b;color:#fff;padding:12px 16px;font-size:17px;line-height:1.4;text-align:center}#pss[inert]{cursor:not-allowed}
+#fehler{padding:60px 24px;text-align:center;font-size:19px;line-height:1.5}#fehler a{color:#17616a;font-weight:700}
+</style>
+<script>
+// TESTSEITE: true = Formular ist sichtbar, aber nicht bedienbar. Vor dem Start auf false setzen.
+const TESTSEITE=true;
+// Lemniscus-Terminformular. Wird erst geladen, wenn jemand "Online-Kalender öffnen" anklickt.
+// Das Formular braucht 400 px Breite: auf schmaleren Handys passend verkleinern
+const passen=()=>{document.documentElement.style.zoom=innerWidth<400?innerWidth/400:''};
+passen();
+parent.postMessage('termin-da','*');
+function nichtGeladen(){document.getElementById('pss').hidden=true;document.getElementById('fehler').hidden=false}
+let pssConfig={
+  host:"https://my.lemniscus.de",
+  token:"67e4ae81-9c17-4063-9e48-3cc65bfb2629",
+  showMainVideoTeaser:false,
+  showTermineTeaser:false,
+  showFooter:false
+};
+document.write("<script onerror='window.addEventListener(\"load\",nichtGeladen)' src='"+pssConfig.host+"/lem/app.nocache-pss.js?v="+Date.now()+"'><\/script>");
+</script>
+</head>
+<body>
+<div id="test" role="note" hidden><b>TESTSEITE:</b> Das Formular ist nur zur Ansicht. Buchungen sind nicht möglich.</div>
+<div id="pss"></div>
+<script>if(TESTSEITE){document.getElementById('test').hidden=false;document.getElementById('pss').inert=true}</script>
+<div id="fehler" hidden>Der Online-Kalender konnte nicht geladen werden.<br>Bitte rufen Sie an: <a href="tel:+4915757264798" target="_top">01575 7264798</a></div>
+</body>
+</html>
